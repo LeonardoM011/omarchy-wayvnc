@@ -10,6 +10,8 @@ BarWidget {
 
   property bool running: false
   property int clientCount: 0
+  property var clients: []
+  readonly property Item button: buttonItem
 
   function refreshStatus() {
     if (!versionProc.running) versionProc.running = true
@@ -37,6 +39,12 @@ BarWidget {
     if (root.running) stop(); else start()
   }
 
+  function disconnectClient(id) {
+    if (!id) return
+    Quickshell.execDetached(["wayvncctl", "client-disconnect", String(id)])
+    clientSettleTimer.restart()
+  }
+
   function sendNotification(title, message) {
     Quickshell.execDetached([
       "omarchy-notification-send",
@@ -46,8 +54,40 @@ BarWidget {
     ])
   }
 
-  implicitWidth: button.implicitWidth
-  implicitHeight: button.implicitHeight
+  // ---- Popup panel plumbing (mirrors first-party widgets like
+  // omarchy.weather): Panel.qml is loaded as a sibling and BarWidget forwards
+  // open/close/opened so the shell's single-popout coordinator works.
+  function injectPanel() {
+    var target = panelLoader.item
+    if (!target) return
+    if ("bar" in target) target.bar = root.bar
+    if ("settings" in target) target.settings = root.settings
+    if ("anchorItem" in target) target.anchorItem = buttonItem
+    if ("hostWidget" in target) target.hostWidget = root
+  }
+
+  function togglePanel() {
+    if (panelLoader.item && panelLoader.item.toggle) panelLoader.item.toggle()
+  }
+
+  readonly property bool opened: panelLoader.item ? panelLoader.item.opened === true : false
+
+  function open() {
+    if (panelLoader.item && panelLoader.item.open) panelLoader.item.open()
+  }
+
+  function close() {
+    if (panelLoader.item && panelLoader.item.close) panelLoader.item.close()
+  }
+
+  readonly property bool popoutSwitchClosing: panelLoader.item ? panelLoader.item.popoutSwitchClosing === true : false
+
+  function closeForPopoutSwitch() {
+    if (panelLoader.item && panelLoader.item.closeForPopoutSwitch) panelLoader.item.closeForPopoutSwitch()
+  }
+
+  onBarChanged: injectPanel()
+  onSettingsChanged: injectPanel()
 
   IpcHandler {
     target: "YOUR_GITHUB_USERNAME.wayvnc"
@@ -70,6 +110,11 @@ BarWidget {
     function status(): string {
       return root.running ? "running" : "stopped"
     }
+
+    function panel(): string {
+      root.togglePanel()
+      return root.opened ? "opened" : "closed"
+    }
   }
 
   // Polls the wayvnc control socket rather than tracking a child PID, so the
@@ -81,7 +126,7 @@ BarWidget {
     onExited: function(exitCode) {
       root.running = exitCode === 0
       if (root.running) root.refreshClients()
-      else root.clientCount = 0
+      else { root.clientCount = 0; root.clients = [] }
     }
   }
 
@@ -91,8 +136,13 @@ BarWidget {
     stdout: StdioCollector {
       waitForEnd: true
       onStreamFinished: {
-        var matches = text.match(/"id"\s*:/g)
-        root.clientCount = matches ? matches.length : 0
+        var list = []
+        try {
+          var parsed = JSON.parse(text)
+          if (Array.isArray(parsed)) list = parsed
+        } catch (e) {}
+        root.clients = list
+        root.clientCount = list.length
       }
     }
   }
@@ -115,8 +165,29 @@ BarWidget {
     onTriggered: root.refreshStatus()
   }
 
+  Timer {
+    id: clientSettleTimer
+    interval: 400
+    repeat: false
+    onTriggered: root.refreshClients()
+  }
+
+  implicitWidth: buttonItem.implicitWidth
+  implicitHeight: buttonItem.implicitHeight
+
+  Loader {
+    id: panelLoader
+    active: true
+    source: Qt.resolvedUrl("Panel.qml")
+    visible: false
+    onLoaded: {
+      root.injectPanel()
+      Qt.callLater(root.injectPanel)
+    }
+  }
+
   BarIconButton {
-    id: button
+    id: buttonItem
     anchors.fill: parent
     bar: root.bar
     text: "󰍹"
@@ -124,11 +195,12 @@ BarWidget {
     dimmed: !root.running
     slotSize: Style.bar.statusSlot
     fontSize: Style.font.caption
-    tooltipText: root.running
-      ? "wayvnc running (" + root.clientCount + " client" + (root.clientCount === 1 ? "" : "s") + ") — click to stop"
-      : "wayvnc stopped — click to start"
+    tooltipText: (root.running
+      ? "wayvnc running (" + root.clientCount + " client" + (root.clientCount === 1 ? "" : "s") + ")"
+      : "wayvnc stopped") + " — click for details, right-click to toggle"
     onPressed: function(b) {
-      root.toggle()
+      if (b === Qt.RightButton) root.toggle()
+      else root.togglePanel()
     }
   }
 }

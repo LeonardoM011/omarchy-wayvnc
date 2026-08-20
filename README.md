@@ -1,22 +1,24 @@
 # omarchy-wayvnc
 
 A bar widget for [Omarchy](https://omarchy.org/) that shows whether
-[wayvnc](https://github.com/any1/wayvnc) is running and lets you start or stop
-it with a click — no terminal required.
+[wayvnc](https://github.com/any1/wayvnc) is running, lists connected VNC
+clients, and lets you start, stop, or disconnect them — no terminal required.
 
-<img src="preview.png" alt="The WayVNC icon in the Omarchy bar, dimmed when stopped and highlighted when running" width="500">
+<img src="preview.png" alt="The WayVNC popup panel, showing status and a Start wayvnc button" width="456">
 
 ## Features
 
 - One icon in the bar: dimmed when wayvnc is stopped, highlighted in your
   theme's accent color when it's running.
-- **Click** toggles it — starts `wayvnc` or gracefully stops it with
-  `wayvncctl wayvnc-exit`.
-- Hover tooltip shows connected client count and the next action
-  ("stopped — click to start" / "running (N clients) — click to stop").
-- Status is polled from wayvnc's own control socket every 5 seconds, so the
-  icon stays correct even if wayvnc was started or stopped from a terminal,
-  by `wayvncctl`, or crashed — not just from clicks on the widget.
+- **Click** opens a popup with the current status, the list of connected VNC
+  clients (address, with a disconnect button per client), and a Start/Stop
+  button.
+- **Right-click** skips the popup and toggles wayvnc directly — starts
+  `wayvnc` or gracefully stops it with `wayvncctl wayvnc-exit`.
+- Status and the client list are polled from wayvnc's own control socket
+  every 5 seconds, so both stay correct even if wayvnc was started, stopped,
+  or connected to from outside the widget — another terminal, `wayvncctl`,
+  or a crash.
 - Desktop notification on start/stop.
 - Scriptable over Omarchy's IPC:
   ```bash
@@ -24,6 +26,7 @@ it with a click — no terminal required.
   omarchy-shell YOUR_GITHUB_USERNAME.wayvnc start
   omarchy-shell YOUR_GITHUB_USERNAME.wayvnc stop
   omarchy-shell YOUR_GITHUB_USERNAME.wayvnc toggle
+  omarchy-shell YOUR_GITHUB_USERNAME.wayvnc panel    # open/close the popup
   ```
 
 ## Requirements
