@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "YOUR_GITHUB_USERNAME.wayvnc",
+  "name": "WayVNC",
+  "version": "1.0.0",
+  "author": "Leonardo Marinovic",
+  "license": "MIT",
+  "description": "Shows wayvnc status in the bar and lets you start/stop it with a click",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "WayVNC",
+    "description": "Shows wayvnc status and toggles it on/off",
+    "category": "System",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}
