@@ -6,7 +6,7 @@ import qs.Ui
 
 Panel {
   id: root
-  moduleName: "YOUR_GITHUB_USERNAME.wayvnc"
+  moduleName: "leonardom011.wayvnc"
   manageIpc: false
 
   property var anchorItem: null

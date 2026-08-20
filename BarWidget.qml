@@ -6,7 +6,7 @@ import qs.Ui
 
 BarWidget {
   id: root
-  moduleName: "YOUR_GITHUB_USERNAME.wayvnc"
+  moduleName: "leonardom011.wayvnc"
 
   property bool running: false
   property int clientCount: 0
@@ -90,7 +90,7 @@ BarWidget {
   onSettingsChanged: injectPanel()
 
   IpcHandler {
-    target: "YOUR_GITHUB_USERNAME.wayvnc"
+    target: "leonardom011.wayvnc"
 
     function toggle(): string {
       root.toggle()

@@ -4,6 +4,8 @@ A bar widget for [Omarchy](https://omarchy.org/) that shows whether
 [wayvnc](https://github.com/any1/wayvnc) is running, lists connected VNC
 clients, and lets you start, stop, or disconnect them — no terminal required.
 
+Claude code was heavily used in making of this plugin!
+
 <img src="preview.png" alt="The WayVNC popup panel, showing status and a Start wayvnc button" width="456">
 
 ## Features
@@ -22,11 +24,11 @@ clients, and lets you start, stop, or disconnect them — no terminal required.
 - Desktop notification on start/stop.
 - Scriptable over Omarchy's IPC:
   ```bash
-  omarchy-shell YOUR_GITHUB_USERNAME.wayvnc status   # running | stopped
-  omarchy-shell YOUR_GITHUB_USERNAME.wayvnc start
-  omarchy-shell YOUR_GITHUB_USERNAME.wayvnc stop
-  omarchy-shell YOUR_GITHUB_USERNAME.wayvnc toggle
-  omarchy-shell YOUR_GITHUB_USERNAME.wayvnc panel    # open/close the popup
+  omarchy-shell leonardom011.wayvnc status   # running | stopped
+  omarchy-shell leonardom011.wayvnc start
+  omarchy-shell leonardom011.wayvnc stop
+  omarchy-shell leonardom011.wayvnc toggle
+  omarchy-shell leonardom011.wayvnc panel    # open/close the popup
   ```
 
 ## Requirements
@@ -40,8 +42,8 @@ clients, and lets you start, stop, or disconnect them — no terminal required.
 ## Install
 
 ```bash
-omarchy plugin add https://github.com/YOUR_GITHUB_USERNAME/omarchy-wayvnc.git
-omarchy plugin enable YOUR_GITHUB_USERNAME.wayvnc
+omarchy plugin add https://github.com/leonardom011/omarchy-wayvnc.git
+omarchy plugin enable leonardom011.wayvnc
 ```
 
 Plugins land disabled so you can read the code before it runs — it runs
@@ -51,13 +53,13 @@ Plugins** does the same thing from the menu.
 The icon appears at the right end of the bar by default. Move it with:
 
 ```bash
-omarchy bar move YOUR_GITHUB_USERNAME.wayvnc --section right
+omarchy bar move leonardom011.wayvnc --section right
 ```
 
 ## Uninstall
 
 ```bash
-omarchy plugin remove YOUR_GITHUB_USERNAME.wayvnc
+omarchy plugin remove leonardom011.wayvnc
 ```
 
 This only removes the bar widget. If wayvnc happens to be running at the
