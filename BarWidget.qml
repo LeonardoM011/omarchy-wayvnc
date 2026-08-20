@@ -192,6 +192,7 @@ BarWidget {
     bar: root.bar
     text: "󰍹"
     active: root.running
+    useActiveColor: false
     dimmed: !root.running
     slotSize: Style.bar.statusSlot
     fontSize: Style.font.caption
