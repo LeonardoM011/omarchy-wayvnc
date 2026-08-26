@@ -34,7 +34,7 @@ Panel {
   }
 
   function primaryAction() {
-    if (hostWidget) hostWidget.toggle()
+    if (hostWidget) hostWidget.toggleServer()
   }
 
   function disconnectClient(id) {

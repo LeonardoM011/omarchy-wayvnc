@@ -35,7 +35,11 @@ BarWidget {
     settleTimer.restart()
   }
 
-  function toggle() {
+  // Server start/stop. Deliberately NOT called toggle(): bar containers such
+  // as so.den probe toggle() first when their tile is clicked and expect it to
+  // mean "toggle my panel", so a bare toggle() here flips wayvnc instead of
+  // opening the popup.
+  function toggleServer() {
     if (root.running) stop(); else start()
   }
 
@@ -70,6 +74,11 @@ BarWidget {
     if (panelLoader.item && panelLoader.item.toggle) panelLoader.item.toggle()
   }
 
+  // Convention hook: for a bar widget, toggle() means "toggle my panel".
+  function toggle() {
+    root.togglePanel()
+  }
+
   readonly property bool opened: panelLoader.item ? panelLoader.item.opened === true : false
 
   function open() {
@@ -93,7 +102,7 @@ BarWidget {
     target: "leonardom011.wayvnc"
 
     function toggle(): string {
-      root.toggle()
+      root.toggleServer()
       return root.running ? "stopping" : "starting"
     }
 
@@ -200,7 +209,7 @@ BarWidget {
       ? "wayvnc running (" + root.clientCount + " client" + (root.clientCount === 1 ? "" : "s") + ")"
       : "wayvnc stopped") + " — click for details, right-click to toggle"
     onPressed: function(b) {
-      if (b === Qt.RightButton) root.toggle()
+      if (b === Qt.RightButton) root.toggleServer()
       else root.togglePanel()
     }
   }
