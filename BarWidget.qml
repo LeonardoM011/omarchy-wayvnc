@@ -71,15 +71,13 @@ BarWidget {
   }
 
   function togglePanel() {
-    console.log("WAYVNC-DBG togglePanel(); panel=" + panelLoader.item
-      + " opened=" + root.opened)
     if (panelLoader.item && panelLoader.item.toggle) panelLoader.item.toggle()
-    console.log("WAYVNC-DBG after toggle; opened=" + root.opened)
   }
 
   // Convention hook: for a bar widget, toggle() means "toggle my panel".
+  // so.den probes toggle() first when its tile is clicked (Den.qml:836), so
+  // this must open the popup rather than flip the server.
   function toggle() {
-    console.log("WAYVNC-DBG toggle() reached via container")
     root.togglePanel()
   }
 
