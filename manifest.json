@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "leonardom011.wayvnc",
   "name": "WayVNC",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Leonardo Marinovic",
   "license": "MIT",
   "description": "Shows wayvnc status in the bar and lets you start/stop it with a click",
