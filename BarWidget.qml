@@ -13,6 +13,11 @@ BarWidget {
   property var clients: []
   readonly property Item button: buttonItem
 
+  // Anchor the popup hangs off. Bar containers such as so.den mount this
+  // widget inside an invisible host and assign their own visible button here,
+  // so the popup has something on screen to sit under.
+  property Item anchorItem: buttonItem
+
   function refreshStatus() {
     if (!versionProc.running) versionProc.running = true
   }
@@ -66,16 +71,21 @@ BarWidget {
     if (!target) return
     if ("bar" in target) target.bar = root.bar
     if ("settings" in target) target.settings = root.settings
-    if ("anchorItem" in target) target.anchorItem = buttonItem
+    if ("anchorItem" in target) target.anchorItem = root.anchorItem
     if ("hostWidget" in target) target.hostWidget = root
   }
 
   function togglePanel() {
+    console.log("WAYVNC-DBG togglePanel(); panel=" + panelLoader.item
+      + " opened=" + root.opened)
     if (panelLoader.item && panelLoader.item.toggle) panelLoader.item.toggle()
+    console.log("WAYVNC-DBG after toggle; opened=" + root.opened)
   }
 
   // Convention hook: for a bar widget, toggle() means "toggle my panel".
   function toggle() {
+    console.log("WAYVNC-DBG toggle() called; anchorItem=" + root.anchorItem
+      + " visible=" + (root.anchorItem ? root.anchorItem.visible : "n/a"))
     root.togglePanel()
   }
 
@@ -97,6 +107,7 @@ BarWidget {
 
   onBarChanged: injectPanel()
   onSettingsChanged: injectPanel()
+  onAnchorItemChanged: injectPanel()
 
   IpcHandler {
     target: "leonardom011.wayvnc"
